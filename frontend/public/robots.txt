@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard/
+Disallow: /applicant
+
+Sitemap: https://job-portal-eight-pearl.vercel.app/sitemap.xml
