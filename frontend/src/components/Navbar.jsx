@@ -37,15 +37,15 @@ export default function Navbar() {
   return (
     <nav className={`sticky top-0 z-50 transition-all duration-300 ${
       scrolled
-        ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100'
-        : 'bg-white border-b border-gray-100'
+        ? 'bg-[#f9f8f4]/95 backdrop-blur-md shadow-sm border-b border-[#e8e5dc]'
+        : 'bg-white border-b border-[#ebe8df]'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
 
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-9 h-9 bg-gradient-to-br from-primary-600 to-indigo-500 rounded-xl flex items-center justify-center shadow-sm group-hover:shadow-md transition-all duration-200">
+            <div className="w-9 h-9 bg-gradient-to-br from-primary-600 to-teal-600 rounded-xl flex items-center justify-center shadow-sm group-hover:shadow-md transition-all duration-200">
               <Briefcase size={18} className="text-white" />
             </div>
             <span className="text-xl font-bold font-display text-gray-900">
@@ -76,7 +76,7 @@ export default function Navbar() {
                     onClick={() => setDropdownOpen(!dropdownOpen)}
                     className="flex items-center gap-2 bg-gray-50 hover:bg-primary-50 rounded-xl px-3 py-2 transition-all duration-200 border border-gray-200 hover:border-primary-200"
                   >
-                    <div className="w-7 h-7 bg-gradient-to-br from-primary-500 to-indigo-500 rounded-lg flex items-center justify-center">
+                    <div className="w-7 h-7 bg-gradient-to-br from-primary-600 to-amber-500 rounded-lg flex items-center justify-center">
                       <span className="text-white text-xs font-bold">{user.name?.charAt(0)}</span>
                     </div>
                     <span className="text-sm font-medium text-gray-700 max-w-24 truncate">{user.name}</span>

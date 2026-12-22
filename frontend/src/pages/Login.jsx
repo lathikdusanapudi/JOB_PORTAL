@@ -79,7 +79,7 @@ function Login() {
             className="w-full btn-primary flex justify-center items-center py-3 mt-6 shadow-glow"
             disabled={isLoading}
           >
-            {isLoading ? <div className="spinner w-6 h-6 border-2 border-indigo-200 border-t-indigo-600 rounded-full animate-spin"></div> : "Sign In"}
+            {isLoading ? <div className="spinner w-6 h-6 border-2 border-primary-200 border-t-primary-600 rounded-full animate-spin"></div> : "Sign In"}
           </button>
         </form>
 

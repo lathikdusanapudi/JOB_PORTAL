@@ -161,7 +161,7 @@ export default function CompanyDashboard() {
                 <div className="space-y-3">
                   {applicants.slice(0, 4).map(app => (
                     <div key={app.id} className="flex items-center gap-3 p-2 rounded-xl hover:bg-gray-50 transition-colors">
-                      <div className="w-9 h-9 bg-gradient-to-br from-primary-500 to-indigo-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                      <div className="w-9 h-9 bg-gradient-to-br from-primary-600 to-teal-600 rounded-xl flex items-center justify-center flex-shrink-0">
                         <span className="text-white text-xs font-bold">{app.name.charAt(0)}</span>
                       </div>
                       <div className="flex-1 min-w-0">
@@ -324,7 +324,7 @@ export default function CompanyDashboard() {
                         <tr key={app.id} className="hover:bg-gray-50 transition-colors">
                           <td className="px-4 py-3">
                             <div className="flex items-center gap-3">
-                              <div className="w-8 h-8 bg-gradient-to-br from-primary-500 to-indigo-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                              <div className="w-8 h-8 bg-gradient-to-br from-primary-600 to-teal-600 rounded-lg flex items-center justify-center flex-shrink-0">
                                 <span className="text-white text-xs font-bold">{app.name.charAt(0)}</span>
                               </div>
                               <div>
@@ -379,7 +379,7 @@ export default function CompanyDashboard() {
               <h2 className="text-xl font-bold text-gray-900 font-display">Company Profile</h2>
               <div className="card p-6 max-w-2xl space-y-5">
                 <div className="flex items-center gap-4">
-                  <div className="w-16 h-16 bg-gradient-to-br from-primary-500 to-indigo-600 rounded-2xl flex items-center justify-center">
+                  <div className="w-16 h-16 bg-gradient-to-br from-primary-600 to-teal-600 rounded-2xl flex items-center justify-center">
                     <span className="text-white text-2xl font-bold">T</span>
                   </div>
                   <button className="text-sm text-primary-600 border border-primary-200 rounded-xl px-4 py-2 hover:bg-primary-50 transition-colors">Upload Logo</button>

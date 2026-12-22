@@ -73,12 +73,12 @@ export default function Register() {
       </div>
 
       {/* ── Right Panel ── */}
-      <div className="flex-1 flex items-center justify-center px-6 py-12 bg-gray-50">
+      <div className="flex-1 flex items-center justify-center px-6 py-12 bg-[#f9f8f4]">
         <div className="w-full max-w-md">
 
           {/* Mobile Logo */}
           <Link to="/" className="flex items-center justify-center gap-2 mb-8 lg:hidden">
-            <div className="w-9 h-9 bg-gradient-to-br from-primary-600 to-indigo-500 rounded-xl flex items-center justify-center">
+            <div className="w-9 h-9 bg-gradient-to-br from-primary-600 to-teal-600 rounded-xl flex items-center justify-center">
               <Briefcase size={18} className="text-white" />
             </div>
             <span className="text-xl font-bold font-display text-gray-900">

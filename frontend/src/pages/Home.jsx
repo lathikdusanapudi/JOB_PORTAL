@@ -11,34 +11,34 @@ import { featuredCompanies } from '../services/mockData';
 import { getJobs } from './api';
 
 const stats = [
-  { label: 'Active Jobs', value: '24,000+', icon: Briefcase },
-  { label: 'Companies Hiring', value: '3,500+', icon: Building2 },
-  { label: 'Job Seekers', value: '1.2M+', icon: Users },
-  { label: 'Placements', value: '98,000+', icon: Award },
+  { label: 'Active Jobs', value: '24,000+', icon: Briefcase, chip: 'bg-emerald-50 text-emerald-700' },
+  { label: 'Companies Hiring', value: '3,500+', icon: Building2, chip: 'bg-amber-50 text-amber-700' },
+  { label: 'Job Seekers', value: '1.2M+', icon: Users, chip: 'bg-teal-50 text-teal-700' },
+  { label: 'Placements', value: '98,000+', icon: Award, chip: 'bg-rose-50 text-rose-600' },
 ];
 
 const features = [
   {
     icon: Zap,
-    color: 'bg-amber-100 text-amber-600',
+    color: 'bg-amber-100 text-amber-700',
     title: 'Smart Job Matching',
     desc: 'AI-powered recommendations that match your skills and experience to the best opportunities.',
   },
   {
     icon: Shield,
-    color: 'bg-emerald-100 text-emerald-600',
+    color: 'bg-emerald-100 text-emerald-700',
     title: 'Verified Companies',
     desc: 'Every company on TalentBridge is verified, so you can apply with confidence.',
   },
   {
     icon: Globe,
-    color: 'bg-blue-100 text-blue-600',
+    color: 'bg-teal-100 text-teal-700',
     title: 'Remote Opportunities',
     desc: 'Discover remote-friendly jobs from companies across India and globally.',
   },
   {
     icon: TrendingUp,
-    color: 'bg-purple-100 text-purple-600',
+    color: 'bg-rose-100 text-rose-600',
     title: 'Career Insights',
     desc: 'Get salary insights, industry trends, and career advice to grow your career.',
   },
@@ -68,14 +68,14 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-3xl mx-auto">
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-6 animate-fade-up">
-              <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse-slow" />
+            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-4 py-1.5 mb-6 animate-fade-up">
+              <span className="w-2 h-2 bg-amber-400 rounded-full animate-pulse-slow" />
               <span className="text-white/90 text-sm font-medium">2,400+ new jobs added this week</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight font-display animate-fade-up delay-100">
               Find Your
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-emerald-300">
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-emerald-200 to-teal-200">
                 Dream Career
               </span>
               in India
@@ -97,7 +97,7 @@ export default function Home() {
                 <Link
                   key={term}
                   to={`/jobs?title=${encodeURIComponent(term)}`}
-                  className="text-sm text-white/70 hover:text-white bg-white/10 hover:bg-white/20 rounded-full px-3 py-1 transition-all duration-200"
+                  className="text-sm text-white/75 hover:text-amber-100 bg-white/10 hover:bg-amber-300/15 border border-transparent hover:border-amber-200/30 rounded-full px-3 py-1 transition-all duration-200"
                 >
                   {term}
                 </Link>
@@ -108,13 +108,15 @@ export default function Home() {
       </section>
 
       {/* ── Stats ── */}
-      <section className="bg-white border-b border-gray-100">
+      <section className="bg-white border-b border-[#ebe8df]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {stats.map(({ label, value, icon: Icon }) => (
+            {stats.map(({ label, value, icon: Icon, chip }) => (
               <div key={label} className="text-center">
-                <div className="flex items-center justify-center gap-2 mb-1">
-                  <Icon size={18} className="text-primary-500" />
+                <div className="flex items-center justify-center gap-2.5 mb-1">
+                  <span className={`w-8 h-8 rounded-lg flex items-center justify-center ${chip}`}>
+                    <Icon size={16} />
+                  </span>
                   <span className="text-2xl md:text-3xl font-bold text-gray-900 font-display">{value}</span>
                 </div>
                 <p className="text-sm text-gray-500">{label}</p>
@@ -125,7 +127,7 @@ export default function Home() {
       </section>
 
       {/* ── Featured Jobs ── */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-[#f9f8f4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-10">
             <div>
@@ -178,7 +180,7 @@ export default function Home() {
       </section>
 
       {/* ── Features ── */}
-      <section id="features" className="py-16 bg-gray-50">
+      <section id="features" className="py-16 bg-[#f3f5f1]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="section-title">Why Choose TalentBridge?</h2>
@@ -199,7 +201,7 @@ export default function Home() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="py-16 bg-gradient-to-r from-primary-600 to-indigo-600">
+      <section className="py-16 bg-gradient-to-r from-primary-800 via-primary-700 to-teal-700">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 font-display">
             Ready to Take the Next Step?
@@ -208,7 +210,7 @@ export default function Home() {
             Join over 1.2 million professionals who found their dream job through TalentBridge.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link to="/register" className="bg-white text-primary-700 hover:bg-primary-50 font-semibold py-3 px-8 rounded-xl transition-all duration-200 font-display">
+            <Link to="/register" className="bg-amber-400 text-navy-900 hover:bg-amber-300 font-semibold py-3 px-8 rounded-xl shadow-md transition-all duration-200 font-display">
               Create Free Account
             </Link>
             <Link to="/jobs" className="border-2 border-white/40 text-white hover:bg-white/10 font-semibold py-3 px-8 rounded-xl transition-all duration-200 font-display">

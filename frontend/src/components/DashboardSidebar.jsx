@@ -33,14 +33,14 @@ export default function DashboardSidebar({ activeTab, setActiveTab }) {
       {/* Profile Card */}
       <div className="bg-white rounded-2xl shadow-card border border-gray-100 p-5 mb-4">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 bg-gradient-to-br from-primary-500 to-indigo-600 rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 bg-gradient-to-br from-primary-600 to-teal-600 rounded-xl flex items-center justify-center">
             <span className="text-white font-bold text-lg">{initials}</span>
           </div>
           <div className="min-w-0">
             <p className="font-bold text-gray-900 text-sm truncate font-display">{user?.name}</p>
             <p className="text-xs text-gray-500 truncate">{user?.email}</p>
             <span className={`inline-block mt-1 px-2 py-0.5 rounded-full text-xs font-medium ${
-              isCompany ? 'bg-indigo-100 text-indigo-700' : 'bg-emerald-100 text-emerald-700'
+              isCompany ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800'
             }`}>
               {isCompany ? '🏢 Company' : '👤 Job Seeker'}
             </span>
@@ -53,7 +53,7 @@ export default function DashboardSidebar({ activeTab, setActiveTab }) {
               <span className="text-xs font-bold text-primary-700">65%</span>
             </div>
             <div className="h-1.5 bg-primary-100 rounded-full overflow-hidden">
-              <div className="h-full w-2/3 bg-gradient-to-r from-primary-500 to-indigo-500 rounded-full" />
+              <div className="h-full w-2/3 bg-gradient-to-r from-primary-600 to-teal-500 rounded-full" />
             </div>
           </div>
         )}
