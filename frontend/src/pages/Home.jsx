@@ -48,6 +48,7 @@ const popularSearches = ['React Developer', 'Product Manager', 'Data Scientist',
 
 export default function Home() {
   const [featuredJobs, setFeaturedJobs] = useState([]);
+  const [loadingJobs, setLoadingJobs] = useState(true);
 
   useEffect(() => {
     const fetchFeatured = async () => {
@@ -56,6 +57,8 @@ export default function Home() {
         setFeaturedJobs(data.results || []);
       } catch (err) {
         console.error("Failed to fetch featured jobs:", err);
+      } finally {
+        setLoadingJobs(false);
       }
     };
     fetchFeatured();
@@ -81,7 +84,7 @@ export default function Home() {
               in India
             </h1>
 
-            <p className="mt-5 text-lg text-white/70 max-w-xl mx-auto animate-fade-up delay-200 font-body">
+            <p className="mt-5 text-lg text-white/85 max-w-xl mx-auto animate-fade-up delay-200 font-body">
               Connect with top companies. Discover opportunities that match your skills. Build the career you deserve.
             </p>
 
@@ -92,7 +95,7 @@ export default function Home() {
 
             {/* Popular Searches */}
             <div className="mt-5 flex flex-wrap justify-center gap-2 animate-fade-up delay-400">
-              <span className="text-white/50 text-sm">Popular:</span>
+              <span className="text-white/75 text-sm">Popular:</span>
               {popularSearches.map((term) => (
                 <Link
                   key={term}
@@ -142,11 +145,49 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {featuredJobs.map((job) => (
-              <JobCard key={job.id} job={job} />
-            ))}
-          </div>
+          {loadingJobs ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {[...Array(3)].map((_, i) => (
+                <div key={i} className="card p-6 animate-pulse">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 bg-[#ebe8df] rounded-xl" />
+                    <div className="flex-1 space-y-2">
+                      <div className="h-4 bg-[#ebe8df] rounded w-3/4" />
+                      <div className="h-3 bg-[#f2f1ec] rounded w-1/2" />
+                    </div>
+                  </div>
+                  <div className="h-3 bg-[#f2f1ec] rounded w-full mb-2" />
+                  <div className="h-3 bg-[#f2f1ec] rounded w-2/3" />
+                </div>
+              ))}
+            </div>
+          ) : featuredJobs.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {featuredJobs.map((job) => (
+                <JobCard key={job.id} job={job} />
+              ))}
+            </div>
+          ) : (
+            <div className="card p-10 text-center max-w-xl mx-auto">
+              <div className="w-12 h-12 bg-primary-50 text-primary-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <Briefcase size={22} />
+              </div>
+              <h3 className="text-lg font-bold text-gray-900 font-display mb-1">
+                New opportunities are on the way
+              </h3>
+              <p className="text-sm text-gray-500 mb-6">
+                No jobs are live right now. Hiring companies can post a role in under a minute.
+              </p>
+              <div className="flex flex-wrap justify-center gap-3">
+                <Link to="/register" className="btn-primary text-sm py-2 px-5">
+                  Post a Job
+                </Link>
+                <Link to="/jobs" className="btn-secondary text-sm py-2 px-5">
+                  Explore Jobs Page
+                </Link>
+              </div>
+            </div>
+          )}
 
           <div className="text-center mt-8 sm:hidden">
             <Link to="/jobs" className="btn-outline text-sm">

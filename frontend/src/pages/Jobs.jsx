@@ -69,7 +69,7 @@ export default function Jobs() {
   return (
     <div className="bg-[#f9f8f4] min-h-screen">
       {/* Top Search Bar */}
-      <div className="bg-white border-b border-[#e8e5dc] py-6 sticky top-16 z-30 shadow-sm">
+      <div className="bg-white border-b border-[#e8e5dc] py-6 md:sticky md:top-16 z-30 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SearchBar initialTitle={search.title} initialLocation={search.location} onSearch={handleSearch} />
         </div>

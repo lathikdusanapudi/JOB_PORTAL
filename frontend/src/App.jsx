@@ -1,6 +1,7 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import Jobs from "./pages/Jobs";
 import JobDetails from "./pages/JobDetails";
@@ -9,11 +10,14 @@ import Register from "./pages/Register";
 import ApplicantDashboard from "./pages/ApplicantDashboard";
 import CompanyDashboard from "./pages/CompanyDashboard";
 
-function App() {
+function AppLayout() {
+  const location = useLocation();
+  const hideFooter = ["/login", "/register"].includes(location.pathname);
+
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <Navbar />
+    <div className="min-h-screen flex flex-col">
+      <Navbar />
+      <main className="flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/jobs" element={<Jobs />} />
@@ -22,10 +26,21 @@ function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/dashboard/applicant" element={<ApplicantDashboard />} />
           <Route path="/dashboard/company" element={<CompanyDashboard />} />
-          
+
           {/* Legacy route fallbacks */}
           <Route path="/applicant" element={<ApplicantDashboard />} />
         </Routes>
+      </main>
+      {!hideFooter && <Footer />}
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <AppLayout />
       </BrowserRouter>
     </AuthProvider>
   );

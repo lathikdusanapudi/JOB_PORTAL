@@ -48,6 +48,8 @@ export const AuthProvider = ({ children }) => {
       const { user, access, refresh } = res.data;
       setUser(user);
       localStorage.setItem('user',          JSON.stringify(user));
+      localStorage.setItem('access',        access);
+      localStorage.setItem('refresh',       refresh);
       localStorage.setItem('access_token',  access);
       localStorage.setItem('refresh_token', refresh);
       return user;
@@ -70,6 +72,8 @@ export const AuthProvider = ({ children }) => {
       const { user, access, refresh } = res.data;
       setUser(user);
       localStorage.setItem('user',          JSON.stringify(user));
+      localStorage.setItem('access',        access);
+      localStorage.setItem('refresh',       refresh);
       localStorage.setItem('access_token',  access);
       localStorage.setItem('refresh_token', refresh);
       return user;
@@ -82,6 +86,8 @@ export const AuthProvider = ({ children }) => {
   const logout = () => {
     setUser(null);
     localStorage.removeItem('user');
+    localStorage.removeItem('access');
+    localStorage.removeItem('refresh');
     localStorage.removeItem('access_token');
     localStorage.removeItem('refresh_token');
   };
